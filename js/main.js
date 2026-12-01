@@ -336,12 +336,67 @@
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let "open in new tab" still work
         e.preventDefault();
-        var t = a.querySelector('.mp-text strong');
-        open(a.href, t ? t.textContent + ' \u00b7 3D Tour' : '3D Tour');
+        var t = a.getAttribute('data-tour-title');
+        var pm = document.getElementById('planModal');
+        if (pm && pm.classList.contains('open')) { pm.classList.remove('open'); pm.setAttribute('aria-hidden', 'true'); }
+        open(a.href, t ? t + ' \u00b7 3D Tour' : '3D Tour');
       });
     });
     closeBtn.addEventListener('click', close);
     full.addEventListener('click', function () { setTimeout(close, 50); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  })();
+
+
+  // --- Floor plan viewer (captured from the Matterport scans) ---
+  (function () {
+    var modal = document.getElementById('planModal');
+    if (!modal) return;
+    var img = document.getElementById('planImg');
+    var title = document.getElementById('planTitle');
+    var tabs = document.getElementById('planTabs');
+    var tourBtn = document.getElementById('planTour');
+    var closeBtn = document.getElementById('planClose');
+    var lastFocus = null, name = '';
+    img.addEventListener('click', function () { img.classList.toggle('zoomed'); });
+    function show(p, i) {
+      img.classList.remove('zoomed');
+      img.src = p.src;
+      img.alt = name + ' floor plan, ' + p.label;
+      [].forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    }
+    function open(btn) {
+      var plans = JSON.parse(btn.getAttribute('data-plans'));
+      name = btn.getAttribute('data-plan-title');
+      lastFocus = btn;
+      title.textContent = name + ' \u00b7 Floor Plan';
+      tourBtn.href = btn.getAttribute('data-tour-url');
+      tourBtn.setAttribute('data-tour-title', name);
+      tabs.innerHTML = '';
+      tabs.hidden = plans.length < 2;
+      plans.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'plan-tab'; b.setAttribute('role', 'tab'); b.textContent = p.label;
+        b.addEventListener('click', function () { show(p, i); });
+        tabs.appendChild(b);
+      });
+      show(plans[0], 0);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+    function close() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+    document.querySelectorAll('.tour-plan[data-plans]').forEach(function (b) {
+      b.addEventListener('click', function () { open(b); });
+    });
+    closeBtn.addEventListener('click', close);
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
   })();

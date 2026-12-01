@@ -853,3 +853,11 @@ html.js-anim .hero-copy > *:nth-child(5){animation-delay:.38s}
 .plan-foot .btn{white-space:nowrap}
 .plan-hint{display:none}
 @media (hover:none){ .plan-hint{display:inline} }
+/* Very narrow phones: stack the tour buttons so neither is clipped */
+@media (max-width:400px){
+  .tour-actions{grid-template-columns:1fr}
+  .matterport{padding-left:1rem;padding-right:1rem}
+}
+/* Model cards: 2 per row on laptops/landscape tablets (4 across is too tight below ~1180px) */
+@media (max-width:1180px){ .models-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .models-grid{grid-template-columns:1fr} }

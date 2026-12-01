@@ -861,3 +861,6 @@ html.js-anim .hero-copy > *:nth-child(5){animation-delay:.38s}
 /* Model cards: 2 per row on laptops/landscape tablets (4 across is too tight below ~1180px) */
 @media (max-width:1180px){ .models-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:640px){ .models-grid{grid-template-columns:1fr} }
+/* Hero headline: both phrases exactly two lines at every width */
+.hero h1{font-size:clamp(1.7rem,8.9vw,4.6rem);margin-bottom:1.6rem}
+.hero-phrase{white-space:nowrap}

@@ -184,7 +184,7 @@
       frame.src = 'about:blank'; // stop the tour
     }
 
-    document.querySelectorAll('.matterport-link[data-mp]').forEach(function (btn) {
+    document.querySelectorAll('.mp-preview[data-mp]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         openTour(btn.getAttribute('data-mp'), btn.getAttribute('data-title') || '3D Tour');
       });

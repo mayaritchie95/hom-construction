@@ -401,6 +401,123 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
   })();
 
+
+  // --- Past project albums (data in js/projects.js) ---
+  (function () {
+    var grid = document.getElementById('albums');
+    var data = window.HOM_PROJECTS || [];
+    if (!grid || !data.length) return;
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function facts(p) {
+      var f = [];
+      if (p.size) f.push(['Size', p.size]);
+      if (p.year) f.push(['Completed', p.year]);
+      if (p.cost) f.push(['Final cost', p.cost]);
+      return f;
+    }
+    data.forEach(function (p, i) {
+      var f = facts(p);
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'album-card';
+      card.setAttribute('data-stagger', '');
+      card.innerHTML =
+        '<span class="album-cover"><img src="' + esc(p.cover) + '" alt="' + esc(p.title + ', ' + p.where) + '" loading="lazy">' +
+        '<span class="album-badge">' + p.photos.length + ' photos</span>' +
+        (p.status ? '<span class="album-status">' + esc(p.status) + '</span>' : '') + '</span>' +
+        '<span class="album-info"><span class="album-type">' + esc(p.type) + '</span>' +
+        '<span class="album-name">' + esc(p.title) + '</span>' +
+        '<span class="album-where">' + esc(p.where) + '</span>' +
+        (f.length ? '<span class="album-meta">' + f.map(function (x) { return '<span><em>' + esc(x[0]) + '</em> ' + esc(x[1]) + '</span>'; }).join('') + '</span>' : '') +
+        '<span class="album-open">View album <span aria-hidden="true">&rarr;</span></span></span>';
+      card.addEventListener('click', function () { open(i); });
+      grid.appendChild(card);
+    });
+
+    var modal = document.getElementById('albumModal');
+    var img = document.getElementById('albumImg');
+    var title = document.getElementById('albumTitle');
+    var sub = document.getElementById('albumSub');
+    var count = document.getElementById('albumCount');
+    var strip = document.getElementById('albumStrip');
+    var factsEl = document.getElementById('albumFacts');
+    var closeBtn = document.getElementById('albumClose');
+    var cur = null, idx = 0, lastFocus = null;
+
+    function show(k) {
+      var ph = cur.photos;
+      idx = (k + ph.length) % ph.length;
+      img.src = ph[idx][0];
+      img.alt = cur.title + ', ' + cur.where + ', photo ' + (idx + 1) + ' of ' + ph.length;
+      count.textContent = (idx + 1) + ' / ' + ph.length;
+      [].forEach.call(strip.children, function (t, n) {
+        t.setAttribute('aria-selected', n === idx ? 'true' : 'false');
+        if (n === idx) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      });
+      // preload neighbours
+      [idx + 1, idx - 1].forEach(function (n) { var p = ph[(n + ph.length) % ph.length]; (new Image()).src = p[0]; });
+    }
+    function open(i) {
+      cur = data[i];
+      lastFocus = document.activeElement;
+      title.textContent = cur.title;
+      sub.textContent = cur.where + ' · ' + cur.type;
+      var f = facts(cur);
+      factsEl.innerHTML = f.map(function (x) { return '<span><em>' + esc(x[0]) + '</em>' + esc(x[1]) + '</span>'; }).join('') +
+        (cur.cost && cur.cost_note ? '<span class="album-note">' + esc(cur.cost_note) + '</span>' : '') +
+        (cur.tour ? '<a href="' + esc(cur.tour) + '" class="btn btn-sm" data-album-tour>Take the 3D tour</a>' : '') +
+        '<a href="#contact" class="btn btn-sm btn-outline-light" data-album-close>Start a project like this</a>';
+      strip.innerHTML = '';
+      cur.photos.forEach(function (p, n) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'album-thumb'; b.setAttribute('role', 'option');
+        b.setAttribute('aria-label', 'Photo ' + (n + 1));
+        b.innerHTML = '<img src="' + esc(p[1]) + '" alt="" loading="lazy">';
+        b.addEventListener('click', function () { show(n); });
+        strip.appendChild(b);
+      });
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      var startAt = cur.photos.findIndex(function (p) { return p[1] === cur.cover; });
+      show(startAt < 0 ? 0 : startAt);
+      closeBtn.focus();
+    }
+    function close() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      img.src = '';
+      if (lastFocus) lastFocus.focus();
+    }
+    document.getElementById('albumPrev').addEventListener('click', function () { show(idx - 1); });
+    document.getElementById('albumNext').addEventListener('click', function () { show(idx + 1); });
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) close();
+      if (e.target.closest('[data-album-close]')) close();
+      var t = e.target.closest('[data-album-tour]');
+      if (t) {
+        e.preventDefault(); close();
+        var proxy = document.querySelector('a[data-tour][href="' + t.getAttribute('href') + '"]');
+        if (proxy) proxy.click(); else window.open(t.href, '_blank', 'noopener');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    var sx = null;
+    img.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    img.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    });
+  })();
+
   wireForm('leadForm', 'formSuccess');
   wireForm('heroForm', 'heroFormSuccess');
 })();

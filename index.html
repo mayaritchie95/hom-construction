@@ -159,6 +159,7 @@
       <p>Founder Brandon Dejong brings nearly two decades of construction experience, from multi-million dollar commercial projects to home renovations. That depth, and a vetted network of trades, means your build is handled start to finish by people who've done it before. You work with the same team the whole way through.</p>
       <ul class="check-list">
         <li>Complete, permitted ADUs and garden suites</li>
+        <li>Minor Variance application and client representation</li>
         <li>Permits, zoning, and trades managed for you</li>
         <li>One point of contact from start to finish</li>
       </ul>
@@ -189,7 +190,7 @@
         </div>
       </article>
       <article class="feature-card" data-stagger>
-        <div class="feature-media"><img src="assets/benefits/room-for-family.jpg" alt="A woman helping her elderly mother into a backyard suite" loading="lazy" width="800" height="500"></div>
+        <div class="feature-media"><img src="assets/benefits/room-for-family.jpg" alt="A smiling older couple unpacking moving boxes in their new home" loading="lazy" width="800" height="500"></div>
         <div class="feature-text">
           <h3>Room for Family</h3>
           <p>Give a parent or an adult child their own space, with privacy on both sides, on your property or theirs.</p>
@@ -244,7 +245,7 @@
       </article>
       <article class="model-card" data-stagger>
         <div class="model-media">
-          <img src="assets/projects/garage-black.jpg" alt="The Garage Conversion model ADU" loading="lazy">
+          <img src="assets/albums/langarth/08-t.jpg" alt="The Garage Conversion model ADU" loading="lazy">
         </div>
         <div class="model-body">
           <h3>The Garage Conversion</h3>
@@ -309,7 +310,7 @@
     <div class="services-grid" data-reveal>
       <article class="svc-card svc-feature" data-stagger>
         <div class="svc-media">
-          <img src="assets/projects/adu-white-exterior.jpg" alt="Finished detached ADU with board-and-batten siding" loading="lazy" width="1300" height="732">
+          <img src="assets/albums/royal-crescent/04.jpg" alt="Home on Royal Crescent with a detached ADU built behind it" loading="lazy" width="1600" height="1200">
           <span class="svc-flag">Our Specialty</span>
         </div>
         <div class="svc-body">
@@ -375,45 +376,10 @@
     <div data-reveal>
     <p class="section-tag">Our Work</p>
     <h2>Homes We've Built</h2>
-    <p class="section-lede">Finished ADUs, garden suites, garages, and additions from across the region. Each one a complete, permitted home built to last.</p>
+    <p class="section-lede">Browse photo albums from our past projects, from the first day on site to the finished build. Click any project to see every photo.</p>
     </div>
-    <div class="gallery-grid" data-reveal>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-royal-aerial.jpg" alt="Aerial view of a detached duplex ADU built behind the main house" loading="lazy" width="1300" height="975">
-        <figcaption>Duplex ADU — Royal Crescent</figcaption>
-      </figure>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-royala-ext.jpg" alt="Finished detached ADU exterior with board-and-batten siding" loading="lazy" width="732" height="1300">
-        <figcaption>Detached ADU — Royal</figcaption>
-      </figure>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-lovett-living.jpg" alt="Staged living room inside a finished detached ADU" loading="lazy" width="975" height="1300">
-        <figcaption>Living Room — Lovett ADU</figcaption>
-      </figure>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-inkerman-kitchen.jpg" alt="Kitchen with teal cabinets, butcher-block counters and a pine plank ceiling in a second-storey loft unit" loading="lazy" width="1300" height="1242">
-        <figcaption>Kitchen — Inkerman Loft Unit</figcaption>
-      </figure>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-langarth.jpg" alt="Finished garage ADU with modern dark siding" loading="lazy" width="1300" height="732">
-        <figcaption>Garage ADU — Langarth</figcaption>
-      </figure>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-lovett-bath.jpg" alt="Bathroom with a navy double vanity and oval mirrors inside a detached ADU" loading="lazy" width="975" height="1300">
-        <figcaption>Bathroom — Lovett ADU</figcaption>
-      </figure>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-chepstow.jpg" alt="Finished attached ADU addition on a London home" loading="lazy" width="732" height="1300">
-        <figcaption>Attached ADU — Chepstow</figcaption>
-      </figure>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-royal-bedroom.jpg" alt="Finished bedroom with accent wall inside the Royal Crescent ADU" loading="lazy" width="1300" height="866">
-        <figcaption>Bedroom — Royal Crescent</figcaption>
-      </figure>
-      <figure class="gallery-item" data-stagger>
-        <img src="assets/projects/g-royal-kitchen.jpg" alt="Finished kitchen with island inside the Royal Crescent ADU" loading="lazy" width="1300" height="866">
-        <figcaption>Kitchen — Royal Crescent</figcaption>
-      </figure>
+    <div class="albums-grid" id="albums" data-reveal>
+      <noscript><p>Turn on JavaScript to browse our project photo albums.</p></noscript>
     </div>
 
     <!-- Lightbox -->
@@ -456,6 +422,26 @@
           </div>
         </div>
         <div class="tour-frame"><iframe id="tourFrame" title="Matterport 3D tour" src="about:blank" allow="fullscreen; xr-spatial-tracking; vr" allowfullscreen></iframe></div>
+      </div>
+    </div>
+
+    <!-- Project album viewer -->
+    <div class="album-modal" id="albumModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="albumTitle">
+      <div class="album-dialog">
+        <div class="tour-bar">
+          <div class="album-titles"><strong id="albumTitle">Project</strong><span id="albumSub"></span></div>
+          <div class="tour-actions-bar">
+            <span class="album-count" id="albumCount"></span>
+            <button class="tour-close" id="albumClose" aria-label="Close album">&times;</button>
+          </div>
+        </div>
+        <div class="album-stage">
+          <button class="album-nav album-prev" id="albumPrev" aria-label="Previous photo">&#8249;</button>
+          <img id="albumImg" src="" alt="">
+          <button class="album-nav album-next" id="albumNext" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="album-facts" id="albumFacts"></div>
+        <div class="album-strip" id="albumStrip" role="listbox" aria-label="Album photos"></div>
       </div>
     </div>
 
@@ -670,6 +656,64 @@
   </div>
 </section>
 
+<!-- ===== FAQ ===== -->
+<section id="faq" class="section section-tint">
+  <div class="wrap faq-inner">
+    <div class="faq-head" data-reveal>
+      <p class="section-tag">FAQ</p>
+      <h2>Questions homeowners ask us</h2>
+      <p class="section-lede">Straight answers about building an ADU in London and the surrounding area. Don't see your question? <a href="#contact">Ask us directly</a> or call <a href="tel:+12269733828">(226)&nbsp;973-3828</a>.</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details class="faq-item" open>
+        <summary><span>What is an ADU?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>An Additional Dwelling Unit (you may also see it called an Additional Residential Unit, or ARU, which is the City of London’s term for the same thing) is a self-contained home on the same lot as your house. It has its own kitchen, its own bathroom and a separate entrance. It can be a detached garden suite, a garage conversion, an addition, or a unit inside your existing home.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Can I build an ADU on my property?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Most properties zoned for single detached, semi-detached, duplex or townhouse homes can have one. In London you can add up to three ADUs per lot, with up to two in a detached building, to a maximum of four homes on the property. A detached ADU has to sit in the rear or interior side yard and meet lot coverage and landscaping rules. Every lot is different, so our first step is checking your zoning, setbacks and servicing.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>How big can an ADU be?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>It depends on your municipality. In London, an ADU currently can&#x27;t be larger than 80% of the gross floor area of your main house, and each ADU can have up to two bedrooms. The rules differ in Strathroy-Caradoc, St. Thomas, Woodstock, Lucan Biddulph and Middlesex Centre, and we&#x27;ll confirm what applies to your lot.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>What if my property doesn&#x27;t meet the zoning rules?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>That doesn&#x27;t always mean no. If your plan is close but needs some flexibility, like a reduced setback or a larger footprint, you can apply to the Committee of Adjustment for a minor variance. We prepare the application and represent you through the process.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Do I need a building permit?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Yes. Every ADU needs a building permit before construction starts, and it has to meet the Ontario Building Code and Fire Code. We handle the drawings, the permit application and the inspections. In London, an ADU also needs a residential rental unit licence, which includes an inspection.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Do I need extra parking or a new driveway?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>In London, no additional parking is required for an ADU. Additional driveways to serve one aren&#x27;t permitted, so the unit shares your existing driveway.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Will I have to pay development charges?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>The Province has exempted many ADUs from development charges, but some conditions apply. We&#x27;ll check with your municipality during feasibility so there are no surprises.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>How much does an ADU cost?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>It depends on the size and type of unit, the finishes, and what it takes to bring water, sewer and power to it. A garage conversion and a two-storey detached suite are very different projects. After a site visit, we&#x27;ll give you a detailed quote, and you can browse our past projects to see what&#x27;s possible.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Are there grants or financing?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Often, yes. The City of London offers forgivable loans of up to $45,000 for eligible homeowners building a new ADU, and several nearby municipalities have their own programs. You&#x27;ll find links on each of our service area pages. You can also spread the cost of your build over monthly payments through Financeit.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Can I rent my ADU out?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Yes. Many of our clients build for a family member first and rent the unit later, or rent it from day one. In London, rental ADUs need a residential rental unit licence, and we&#x27;ll point you in the right direction.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>What areas do you serve?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>We&#x27;re based in London and build throughout the surrounding area, including Strathroy, St. Thomas, Woodstock, Lucan and Ilderton. If you&#x27;re nearby and not on that list, get in touch anyway.</p></div>
+      </details>
+    </div>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an ADU?", "acceptedAnswer": {"@type": "Answer", "text": "An Additional Dwelling Unit (you may also see it called an Additional Residential Unit, or ARU, which is the City of London’s term for the same thing) is a self-contained home on the same lot as your house. It has its own kitchen, its own bathroom and a separate entrance. It can be a detached garden suite, a garage conversion, an addition, or a unit inside your existing home."}}, {"@type": "Question", "name": "Can I build an ADU on my property?", "acceptedAnswer": {"@type": "Answer", "text": "Most properties zoned for single detached, semi-detached, duplex or townhouse homes can have one. In London you can add up to three ADUs per lot, with up to two in a detached building, to a maximum of four homes on the property. A detached ADU has to sit in the rear or interior side yard and meet lot coverage and landscaping rules. Every lot is different, so our first step is checking your zoning, setbacks and servicing."}}, {"@type": "Question", "name": "How big can an ADU be?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your municipality. In London, an ADU currently can't be larger than 80% of the gross floor area of your main house, and each ADU can have up to two bedrooms. The rules differ in Strathroy-Caradoc, St. Thomas, Woodstock, Lucan Biddulph and Middlesex Centre, and we'll confirm what applies to your lot."}}, {"@type": "Question", "name": "What if my property doesn't meet the zoning rules?", "acceptedAnswer": {"@type": "Answer", "text": "That doesn't always mean no. If your plan is close but needs some flexibility, like a reduced setback or a larger footprint, you can apply to the Committee of Adjustment for a minor variance. We prepare the application and represent you through the process."}}, {"@type": "Question", "name": "Do I need a building permit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every ADU needs a building permit before construction starts, and it has to meet the Ontario Building Code and Fire Code. We handle the drawings, the permit application and the inspections. In London, an ADU also needs a residential rental unit licence, which includes an inspection."}}, {"@type": "Question", "name": "Do I need extra parking or a new driveway?", "acceptedAnswer": {"@type": "Answer", "text": "In London, no additional parking is required for an ADU. Additional driveways to serve one aren't permitted, so the unit shares your existing driveway."}}, {"@type": "Question", "name": "Will I have to pay development charges?", "acceptedAnswer": {"@type": "Answer", "text": "The Province has exempted many ADUs from development charges, but some conditions apply. We'll check with your municipality during feasibility so there are no surprises."}}, {"@type": "Question", "name": "How much does an ADU cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size and type of unit, the finishes, and what it takes to bring water, sewer and power to it. A garage conversion and a two-storey detached suite are very different projects. After a site visit, we'll give you a detailed quote, and you can browse our past projects to see what's possible."}}, {"@type": "Question", "name": "Are there grants or financing?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. The City of London offers forgivable loans of up to $45,000 for eligible homeowners building a new ADU, and several nearby municipalities have their own programs. You'll find links on each of our service area pages. You can also spread the cost of your build over monthly payments through Financeit."}}, {"@type": "Question", "name": "Can I rent my ADU out?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many of our clients build for a family member first and rent the unit later, or rent it from day one. In London, rental ADUs need a residential rental unit licence, and we'll point you in the right direction."}}, {"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "We're based in London and build throughout the surrounding area, including Strathroy, St. Thomas, Woodstock, Lucan and Ilderton. If you're nearby and not on that list, get in touch anyway."}}]}</script>
+</section>
+
 <!-- ===== CONTACT / LEAD FORM ===== -->
 <section id="contact" class="section section-contact">
   <div class="wrap two-col contact-grid">
@@ -799,6 +843,7 @@
       <a href="#models">Models</a>
       <a href="#gallery">Projects</a>
       <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
     </div>
     <div class="footer-col">
       <h4>Service Areas</h4>
@@ -826,6 +871,7 @@
   </div>
 </footer>
 
+<script src="js/projects.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

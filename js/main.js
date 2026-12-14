@@ -371,7 +371,11 @@
       name = btn.getAttribute('data-plan-title');
       lastFocus = btn;
       title.textContent = name + ' \u00b7 Floor Plan';
-      tourBtn.href = btn.getAttribute('data-tour-url');
+      var note = document.getElementById('planNote');
+      if (note) note.textContent = btn.getAttribute('data-plan-note') || 'Layout captured from the 3D scan. Not to scale.';
+      var turl = btn.getAttribute('data-tour-url');
+      tourBtn.hidden = !turl;
+      if (turl) tourBtn.href = turl;
       tourBtn.setAttribute('data-tour-title', name);
       tabs.innerHTML = '';
       tabs.hidden = plans.length < 2;
@@ -448,8 +452,8 @@
       var ph = cur.photos;
       idx = (k + ph.length) % ph.length;
       img.src = ph[idx][0];
-      img.alt = cur.title + ', ' + cur.where + ', photo ' + (idx + 1) + ' of ' + ph.length;
-      count.textContent = (idx + 1) + ' / ' + ph.length;
+      img.alt = cur.title + ', ' + cur.where + (ph[idx][4] ? ', ' + ph[idx][4] : '') + ', photo ' + (idx + 1) + ' of ' + ph.length;
+      count.innerHTML = (ph[idx][4] ? '<span class="album-cap">' + esc(ph[idx][4]) + ' \u00b7 </span>' : '') + (idx + 1) + ' / ' + ph.length;
       [].forEach.call(strip.children, function (t, n) {
         t.setAttribute('aria-selected', n === idx ? 'true' : 'false');
         if (n === idx) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });

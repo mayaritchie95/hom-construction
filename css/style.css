@@ -951,3 +951,19 @@ html.js-anim .hero-copy > *:nth-child(5){animation-delay:.38s}
   .album-facts .btn{flex:1 1 100%;justify-content:center;margin-left:0!important}
   .album-thumb{width:68px;height:52px}
 }
+/* Financeit brand line */
+.finance-brand{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .9rem;font-size:.82rem;font-weight:600;color:var(--muted)}
+.finance-brand img{height:1.35rem;width:auto;display:block}
+
+/* ADU model cards: elevation rendering + floor plan */
+.models-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.model-media{aspect-ratio:16/9}
+.model-plan{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin:0 0 .7rem;padding:.7rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface,#fff);color:var(--brand-blue);font:600 .9rem/1.2 var(--font-body);cursor:pointer;transition:border-color .2s,color .2s}
+.model-plan:hover,.model-plan:focus-visible{border-color:var(--orange);color:var(--orange)}
+.model-body .model-plan{margin-top:auto}
+.model-body .model-plan + .btn-full{margin-top:0}
+@media (max-width:1180px){ .models-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:960px){ .models-grid{grid-template-columns:minmax(0,34rem);justify-content:center} }
+.plan-modal img{background:#fff}
+#planTour[hidden]{display:none}
+@media (max-width:640px){ .album-cap{display:none} }

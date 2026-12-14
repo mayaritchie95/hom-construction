@@ -993,3 +993,19 @@ html.js-anim .hero-copy > *:nth-child(5){animation-delay:.38s}
   .fin-cta{flex-direction:column;align-items:stretch}
   .fin-cta .btn{justify-content:center}
 }
+/* Financing panel: compact */
+.section-finance{padding-top:clamp(2.5rem,5vw,4rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+.fin-panel{max-width:62rem;padding:clamp(1.4rem,3vw,2.2rem)}
+.fin-intro h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.6rem}
+.fin-intro .section-tag{margin-bottom:.4rem}
+.fin-intro p:last-child{font-size:.95rem}
+.fin-partner img{height:1.6rem}
+.fin-stats{margin:1.4rem 0}
+.fin-stats li{padding:1rem 1.2rem;gap:.25rem}
+.fin-stats strong{font-size:clamp(1.35rem,2.2vw,1.7rem)}
+.fin-stats span{font-size:.88rem}
+.fin-cta .btn{padding-top:.75rem;padding-bottom:.75rem}
+@media (max-width:760px){
+  .fin-stats{margin:1.2rem 0}
+  .fin-stats li{padding:.8rem 0}
+}
